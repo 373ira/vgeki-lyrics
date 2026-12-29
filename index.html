@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vgeki Lyrics: lirik karaoke untuk OBS</title>
+    <meta name="description" content="Tampilkan lirik yang mengikuti lagu di stream karaokemu. Gratis, tanpa akun, untuk Windows, macOS, dan Linux." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://lyrics.vgeki.id/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lyrics.vgeki.id/" />
+    <meta property="og:title" content="Vgeki Lyrics: lirik karaoke untuk OBS" />
+    <meta property="og:description" content="Tampilkan lirik yang mengikuti lagu di stream karaokemu. Gratis dan tanpa akun." />
+    <meta property="og:image" content="https://lyrics.vgeki.id/assets/poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="theme.js"></script>
+    <script src="copy.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#isi">Lompat ke isi</a>
+
+    <header class="wrap top">
+      <img class="wordmark" src="assets/wordmark.png" alt="VGeki" width="1200" height="433" />
+      <nav>
+        <a href="#pasang">Cara pasang</a>
+        <button class="theme" type="button" hidden>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="isi">
+      <section class="wrap hero">
+        <div>
+          <h1>Vgeki Lyrics</h1>
+          <p class="lead">Tambah video karaoke dari YouTube, dan liriknya tampil di stream mengikuti lagu.</p>
+          <a class="button" href="https://github.com/373ira/vgeki-lyrics/releases/latest/download/vgeki-lyrics.zip">Unduh</a>
+          <p class="quiet">Gratis, tanpa akun. Zip 122 KB untuk Windows, macOS, dan Linux.</p>
+        </div>
+        <figure>
+          <video controls playsinline preload="none" poster="assets/poster.jpg" width="1920" height="1080" aria-label="Video promo Vgeki Lyrics, 60 detik">
+            <source src="assets/promo.mp4" type="video/mp4" />
+            <a href="assets/promo.mp4">Tonton video promo</a>
+          </video>
+          <figcaption class="quiet">Musik: Party Time oleh <a href="https://kyattoworks.com/partytime/">Kyatto</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="tint">
+        <div class="wrap split">
+          <h2>Yang dibutuhkan</h2>
+          <ul class="needs">
+            <li><strong>OBS Studio</strong> versi 28 ke atas</li>
+            <li><strong>Chrome, Edge, atau Brave</strong> di komputer yang sama</li>
+            <li><strong>Node.js</strong> versi 20 ke atas. Unduh versi LTS dari <a href="https://nodejs.org/">nodejs.org</a>, lalu pasang seperti aplikasi biasa.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap split" id="pasang">
+        <div>
+          <h2>Cara pasang</h2>
+          <p class="quiet">Cukup sekali. Setelah itu, tinggal jalankan helper setiap mau stream.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Ekstrak zip</h3>
+            <p>Taruh foldernya di tempat yang tidak akan dipindah. Setlist dan ekstensi tersimpan di sana.</p>
+          </li>
+          <li>
+            <h3>Jalankan helper</h3>
+            <p>Buka berkas yang sesuai, dan biarkan jendelanya terbuka selama stream.</p>
+            <ul>
+              <li>Windows: <code>start.bat</code></li>
+              <li>macOS: <code>start.command</code></li>
+              <li>Linux: <code>start.sh</code></li>
+            </ul>
+            <details>
+              <summary>Muncul peringatan keamanan?</summary>
+              <p>Komputer biasanya memperingatkan berkas yang diunduh dari internet.</p>
+              <ul>
+                <li>Windows: tekan <b>Run</b>. Bila muncul layar biru, tekan <b>More info</b>, lalu <b>Run anyway</b>.</li>
+                <li>macOS: klik kanan berkasnya, lalu pilih <b>Open</b>. Bila masih ditolak, buka <b>System Settings</b>, <b>Privacy &amp; Security</b>, lalu tekan <b>Open Anyway</b>.</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <h3>Tambahkan overlay di OBS</h3>
+            <p>Tambah <b>Browser Source</b> dengan lebar 1920, tinggi 1080, dan alamat ini:</p>
+            <p class="address"><code>http://localhost:3939/overlay</code></p>
+          </li>
+          <li>
+            <h3>Tambahkan dock di OBS</h3>
+            <p>Buka menu <b>Docks</b>, <b>Custom Browser Docks</b>, lalu isi alamat ini:</p>
+            <p class="address"><code>http://localhost:3939/dock</code></p>
+          </li>
+          <li>
+            <h3>Pasang ekstensi</h3>
+            <p>Buka alamat ini di Chrome atau Brave. Di Edge, pakai <code>edge://extensions</code>.</p>
+            <p class="address"><code>chrome://extensions</code></p>
+            <p>Nyalakan <b>Developer mode</b>, tekan <b>Load unpacked</b>, lalu pilih folder <code>extension</code> di dalam folder Vgeki Lyrics.</p>
+          </li>
+          <li>
+            <h3>Izinkan ekstensi</h3>
+            <p>Dock akan bertanya <b>Allow this browser extension?</b> Tekan <b>Allow</b>.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="tint">
+        <div class="wrap split">
+          <h2>Cara pakai</h2>
+          <div class="use">
+            <p>Buka video karaoke di YouTube, lalu tekan tombol <b>+</b> di kanan atas halaman. Lagunya masuk ke setlist di dock.</p>
+            <p>Tanda centang berarti lirik sudah siap. Bila tertulis <b>Fix lyrics</b>, tekan tombolnya dan pilih lirik yang benar.</p>
+            <p>Putar lagunya dari dock atau dari YouTube. Lirik terlalu cepat atau terlambat? Geser dengan <b>Later</b> dan <b>Earlier</b>.</p>
+            <p>Overlay masih kosong? Tekan <b>Test the overlay</b> di dock untuk menampilkan contoh.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap split">
+        <h2>Butuh bantuan?</h2>
+        <div class="use">
+          <p>Kalau ada masalah, jangan ragu untuk chat di <a href="https://discord.gg/EkCpazDWCn">Discord VGeki</a> atau DM X <a href="https://x.com/373ira">@373ira</a>. Sebutkan sistem operasimu dan langkah yang bermasalah.</p>
+          <p>Setlist-mu hanya tersimpan di komputermu. Liriknya dicari di <a href="https://lrclib.net/">LRCLIB</a>, database lirik gratis, memakai judul lagu dan nama penyanyi.</p>
+          <p>VGeki dibuat untuk komunitas VTuber Indonesia. Kamu bisa dukung kami dengan donasi sukarela lewat <a href="https://trakteer.id/vgeki">Trakteer</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap quiet">
+      <p>Hak cipta © 2026 VGeki.id</p>
+      <p>Ramai-ramai lebih genki!</p>
+    </footer>
+  </body>
+</html>
